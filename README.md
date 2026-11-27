@@ -12,6 +12,13 @@ An entry for the make.fun bounty
 - `POSTS.json` lists the X posts handed in, one address per post.
 - `main.ts` checks that list and writes a copy of it to the output directory.
 
+## How it runs
+
+The program opens `POSTS.json` from its own folder and looks at every address
+before anything is written. A bad address stops the run with exit code 2 and a
+message naming which post is wrong and why. When all pass, the file is written
+unchanged into the output directory, which is created if missing, never emptied.
+
 ## Run it
 
 Node 22.18 or later, standard library only, no network:

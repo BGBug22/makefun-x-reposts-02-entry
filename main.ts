@@ -48,8 +48,17 @@ const seenIds = new Set<string>();
 for (const [index, entry] of posts.entries()) {
   const where = 'post ' + (index + 1);
   if (typeof entry !== 'string') refuse(where + ' is not a text address.');
+  // Name the common slips one by one, so the fix is obvious from the message.
+  if (entry.length === 0) refuse(where + ' is an empty string.');
+  if (/\s/.test(entry)) refuse(where + ' has a space or line break in it: ' + JSON.stringify(entry));
+  const tailAt = entry.search(/[?#]/);
+  if (tailAt !== -1) {
+    refuse(where + ' still carries a share suffix; keep only ' + JSON.stringify(entry.slice(0, tailAt)));
+  }
   const found = statusAddress.exec(entry);
-  if (!found) refuse(where + ' is not an x.com or twitter.com status address with a digit-only id.');
+  if (!found) {
+    refuse(where + ' is not an x.com or twitter.com status address with a digit-only id: ' + JSON.stringify(entry));
+  }
   if (seenIds.has(found[1])) refuse(where + ' repeats status id ' + found[1] + '.');
   seenIds.add(found[1]);
 }
